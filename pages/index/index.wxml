@@ -1,0 +1,125 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+
+  <!-- ── 授权登录 ─────────────────────────────────────────── -->
+  <view wx:if="{{!hasUserInfo}}" class="card auth-card">
+    <image class="auth-logo" src="/images/logo.png" mode="aspectFit" />
+    <text class="auth-title">欢迎使用运动打卡</text>
+    <text class="auth-desc">授权后即可参与群组打卡，记录每天的运动成果</text>
+    <button class="btn btn-primary auth-btn" bindtap="onGetUserInfo">微信授权登录</button>
+  </view>
+
+  <!-- ── 主内容 ──────────────────────────────────────────── -->
+  <block wx:if="{{hasUserInfo}}">
+
+    <!-- 日期头部 -->
+    <view class="date-header">
+      <view class="date-main">{{todayDisplay}}</view>
+      <view class="user-brief">
+        <image class="user-avatar-sm" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <text class="user-name-sm">{{userInfo.nickName}}</text>
+      </view>
+    </view>
+
+    <!-- 我的打卡卡片 -->
+    <view class="card my-checkin-card">
+      <view class="section-title">我的打卡</view>
+
+      <!-- 未打卡 -->
+      <block wx:if="{{!myCheckin && !loading}}">
+        <text class="hint-text">今天还没打卡，快来记录一下吧！</text>
+        <view class="checkin-btns">
+          <button class="btn btn-primary checkin-btn" bindtap="onTapCompleted" disabled="{{uploading}}">
+            ✅ 已完成
+          </button>
+          <button class="btn btn-danger checkin-btn" bindtap="onTapNotCompleted" disabled="{{uploading}}">
+            ❌ 未完成
+          </button>
+        </view>
+      </block>
+
+      <!-- 已打卡 - 完成 -->
+      <block wx:elif="{{myCheckin.status === 'completed'}}">
+        <view class="checkin-result done">
+          <view class="result-row">
+            <text class="result-icon">✅</text>
+            <view>
+              <text class="result-label">已完成</text>
+              <text class="result-time">{{myCheckin.timeDisplay}}</text>
+            </view>
+          </view>
+          <view wx:if="{{myCheckin.photoUrl}}" class="checkin-photo-wrap" bindtap="onPreviewPhoto" data-url="{{myCheckin.photoUrl}}">
+            <image class="checkin-photo" src="{{myCheckin.photoUrl}}" mode="aspectFill" />
+            <text class="photo-hint">点击查看大图</text>
+          </view>
+        </view>
+        <button class="btn btn-secondary recheck-btn" bindtap="onTapReCheckin" disabled="{{uploading}}">
+          修改打卡
+        </button>
+      </block>
+
+      <!-- 已打卡 - 未完成 -->
+      <block wx:elif="{{myCheckin.status === 'not_completed'}}">
+        <view class="checkin-result not-done">
+          <text class="result-icon">❌</text>
+          <view>
+            <text class="result-label">未完成</text>
+            <text class="result-time">{{myCheckin.timeDisplay}}</text>
+          </view>
+        </view>
+        <button class="btn btn-primary recheck-btn" bindtap="onTapReCheckin" disabled="{{uploading}}">
+          重新打卡
+        </button>
+      </block>
+
+      <!-- 加载中 -->
+      <view wx:if="{{loading}}" class="loading-wrap">
+        <text class="loading-text">加载中...</text>
+      </view>
+    </view>
+
+    <!-- 今日打卡情况 -->
+    <view class="card">
+      <view class="section-title">
+        今日打卡情况
+        <text class="count-badge">{{groupCheckins.length}}人</text>
+      </view>
+
+      <view wx:if="{{groupCheckins.length === 0 && !loading}}" class="empty-tip">
+        暂无成员打卡记录
+      </view>
+
+      <view class="member-list">
+        <view
+          wx:for="{{groupCheckins}}"
+          wx:key="_id"
+          class="member-item"
+        >
+          <image class="member-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <view class="member-info">
+            <text class="member-name">{{item.userName}}</text>
+            <text class="member-time">{{item.timeDisplay}}</text>
+          </view>
+          <view class="member-status">
+            <view wx:if="{{item.status === 'completed'}}" class="badge badge-done">
+              ✅ 已完成
+            </view>
+            <view wx:elif="{{item.status === 'not_completed'}}" class="badge badge-not-done">
+              ❌ 未完成
+            </view>
+            <!-- photo thumbnail -->
+            <image
+              wx:if="{{item.photoUrl && item.status === 'completed'}}"
+              class="thumb"
+              src="{{item.photoUrl}}"
+              mode="aspectFill"
+              bindtap="onPreviewPhoto"
+              data-url="{{item.photoUrl}}"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+
+  </block>
+</view>

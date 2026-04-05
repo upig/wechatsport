@@ -1,0 +1,115 @@
+<!-- pages/stats/stats.wxml -->
+<view class="container">
+
+  <!-- ── Tabs ─────────────────────────────────────────────── -->
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="index"
+      class="tab-item {{activeTab === index ? 'tab-active' : ''}}"
+      data-idx="{{index}}"
+      bindtap="onTabChange"
+    >{{item}}</view>
+  </view>
+
+  <!-- Week range label -->
+  <view class="week-range">{{weekRange}}</view>
+
+  <!-- ── Loading ──────────────────────────────────────────── -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:if="{{!loading}}">
+
+    <!-- ── Summary bar ───────────────────────────────────── -->
+    <view class="card summary-bar">
+      <view class="summary-item">
+        <text class="summary-num">{{summary.totalMembers}}</text>
+        <text class="summary-label">参与人数</text>
+      </view>
+      <view class="summary-divider" />
+      <view class="summary-item">
+        <text class="summary-num">{{summary.completedToday}}</text>
+        <text class="summary-label">今日完成</text>
+      </view>
+      <view class="summary-divider" />
+      <view class="summary-item">
+        <text class="summary-num">{{summary.avgRate}}%</text>
+        <text class="summary-label">平均完成率</text>
+      </view>
+    </view>
+
+    <!-- ── Week header (Mon–Sun labels) ─────────────────── -->
+    <view class="card member-table">
+      <!-- Header row -->
+      <view class="table-header">
+        <view class="col-member">成员</view>
+        <view class="col-days">
+          <view
+            wx:for="{{weekDays}}"
+            wx:key="date"
+            class="day-label {{item.isToday ? 'day-today' : ''}} {{item.isFuture ? 'day-future' : ''}}"
+          >
+            <text class="day-label-text">{{item.label}}</text>
+          </view>
+        </view>
+        <view class="col-rate">完成率</view>
+      </view>
+
+      <!-- Member rows -->
+      <view wx:if="{{members.length === 0}}" class="empty-tip">
+        本周暂无打卡记录
+      </view>
+
+      <view
+        wx:for="{{members}}"
+        wx:key="_openid"
+        class="member-row"
+      >
+        <!-- Avatar + name -->
+        <view class="col-member">
+          <image class="member-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+          <text class="member-name">{{item.userName}}</text>
+        </view>
+
+        <!-- Day dots -->
+        <view class="col-days">
+          <view
+            wx:for="{{item.days}}"
+            wx:for-item="day"
+            wx:key="date"
+            class="day-cell"
+          >
+            <view
+              wx:if="{{day.status === 'completed'}}"
+              class="dot dot-done"
+              bindtap="onPreviewPhoto"
+              data-url="{{day.photoUrl}}"
+            >✓</view>
+            <view wx:elif="{{day.status === 'not_completed'}}" class="dot dot-fail">✗</view>
+            <view wx:elif="{{day.status === 'future'}}" class="dot dot-future">-</view>
+            <view wx:else class="dot dot-none">·</view>
+          </view>
+        </view>
+
+        <!-- Rate -->
+        <view class="col-rate">
+          <text class="rate-text {{item.rate >= 80 ? 'rate-high' : item.rate >= 50 ? 'rate-mid' : 'rate-low'}}">
+            {{item.rate}}%
+          </text>
+          <text class="rate-sub">{{item.completedCount}}/{{item.totalDays}}天</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ── Legend ─────────────────────────────────────────── -->
+    <view class="legend card">
+      <view class="legend-item"><view class="dot dot-done">✓</view><text>已完成</text></view>
+      <view class="legend-item"><view class="dot dot-fail">✗</view><text>未完成</text></view>
+      <view class="legend-item"><view class="dot dot-none">·</view><text>未打卡</text></view>
+      <view class="legend-item"><view class="dot dot-future">-</view><text>未到</text></view>
+    </view>
+
+  </block>
+</view>

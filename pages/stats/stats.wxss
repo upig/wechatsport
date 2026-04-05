@@ -1,0 +1,260 @@
+/* pages/stats/stats.wxss */
+
+/* ── Tabs ──────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #999;
+  border-radius: 12rpx;
+  transition: all 0.2s;
+}
+
+.tab-active {
+  background: #07C160;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ── Week range ────────────────────────────────────────── */
+.week-range {
+  text-align: center;
+  font-size: 24rpx;
+  color: #AAAAAA;
+  margin-bottom: 16rpx;
+}
+
+/* ── Summary bar ───────────────────────────────────────── */
+.summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 28rpx 20rpx;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.summary-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #07C160;
+}
+
+.summary-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.summary-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #F0F0F0;
+}
+
+/* ── Member table ──────────────────────────────────────── */
+.member-table {
+  padding: 24rpx 20rpx;
+  overflow: hidden;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  margin-bottom: 8rpx;
+}
+
+.col-member {
+  width: 140rpx;
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: #999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.col-days {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.col-rate {
+  width: 100rpx;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 22rpx;
+  color: #999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Day label in header */
+.day-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 52rpx;
+}
+
+.day-label-text {
+  font-size: 20rpx;
+  color: #BBBBBB;
+}
+
+.day-today .day-label-text {
+  color: #07C160;
+  font-weight: 700;
+}
+
+.day-future .day-label-text {
+  color: #DDDDDD;
+}
+
+/* Member row */
+.member-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F9F9F9;
+}
+
+.member-row:last-child {
+  border-bottom: none;
+}
+
+.col-member {
+  width: 140rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.member-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+}
+
+.member-name {
+  font-size: 20rpx;
+  color: #555;
+  max-width: 130rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Day dots */
+.day-cell {
+  width: 52rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.dot-done {
+  background: #E8F9EF;
+  color: #07C160;
+}
+
+.dot-fail {
+  background: #FFF0F0;
+  color: #FA5151;
+}
+
+.dot-none {
+  background: #F5F5F5;
+  color: #CCCCCC;
+  font-size: 32rpx;
+}
+
+.dot-future {
+  background: #F9F9F9;
+  color: #DDDDDD;
+}
+
+/* Rate column */
+.rate-text {
+  font-size: 28rpx;
+  font-weight: 700;
+  display: block;
+}
+
+.rate-high { color: #07C160; }
+.rate-mid  { color: #FF9900; }
+.rate-low  { color: #FA5151; }
+
+.rate-sub {
+  font-size: 18rpx;
+  color: #BBBBBB;
+  display: block;
+  margin-top: 4rpx;
+}
+
+/* ── Empty ─────────────────────────────────────────────── */
+.empty-tip {
+  text-align: center;
+  color: #BBBBBB;
+  font-size: 26rpx;
+  padding: 48rpx 0;
+}
+
+/* ── Legend ────────────────────────────────────────────── */
+.legend {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #888;
+}
+
+/* ── Loading ───────────────────────────────────────────── */
+.loading-wrap {
+  text-align: center;
+  padding: 80rpx;
+}
+
+.loading-text {
+  color: #BBBBBB;
+  font-size: 26rpx;
+}
